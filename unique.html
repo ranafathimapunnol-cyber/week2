@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Focus</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-b from-indigo-100 via-pink-100 to-yellow-100 flex items-center justify-center font-sans">
+
+  <!-- Card -->
+  <div class="bg-white/80 backdrop-blur-xl shadow-3xl rounded-2xl p-8 w-full max-w-lg space-y-6">
+
+    <!-- Header -->
+    <div class=" space-y-2">
+      <h1 class="text-4xl font-bold text-gray-800">🌿 Daily Focus</h1>
+      <p class="text-gray-500">A calm space to practice JavaScript</p>
+    </div>
+
+    <!-- Greeting -->
+    <div class="bg-indigo-50 rounded-xl p-4 text-center">
+      <h2 id="greetingText" class="text-xl font-semibold text-indigo-700">
+        Click below to begin
+      </h2>
+
+      <button
+        onclick="greetUser()"
+        class="mt-3 px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition"
+      >
+        Say Hello
+      </button>
+    </div>
+
+    <!-- Name Section -->
+    <div class="space-y-3">
+      <input
+        id="nameInput"
+        type="text"
+        placeholder="Your name…"
+        class="w-full px-4 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-pink-300"
+      />
+
+      <button
+        onclick="showName()"
+        class="w-full bg-pink-500 text-white py-2 rounded-xl hover:bg-pink-600 transition"
+      >
+        Personalize ✨
+      </button>
+
+      <p id="nameResult" class="text-center text-pink-600 font-medium"></p>
+    </div>
+
+    <!-- Focus Reminder -->
+    <div class="bg-green-50 rounded-xl p-4 text-center space-y-2">
+      <h3 id="focusText" class="text-lg font-medium text-green-700">
+        What’s your focus today?
+      </h3>
+
+      <button
+        onclick="focusReminder()"
+        class="px-6 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition"
+      >
+        Remind Me
+      </button>
+    </div>
+
+    <!-- Quote Section -->
+    <div class="bg-yellow-50 rounded-xl p-4 text-center space-y-2">
+      <p id="quoteText" class="italic text-gray-700">
+        Need some motivation?
+      </p>
+
+      <button
+        onclick="showQuote()"
+        class="px-6 py-2 bg-yellow-500 text-white rounded-full hover:bg-yellow-600 transition"
+      >
+        Inspire Me 🌼
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-sm text-gray-400">
+      Built with HTML • CSS • JavaScript
+    </p>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // VARIABLES
+    let greetingMessage = "Hello 👋 Welcome to your calm JS space";
+
+    let quotes = [
+      "Small progress is still progress 🌱",
+      "Consistency creates confidence ✨",
+      "Learning slowly is still learning 💛",
+      "You’re building something meaningful 🌿",
+      "One line of code at a time 💻"
+    ];
+
+    // FUNCTION: Greeting
+    function greetUser() {
+      document.getElementById("greetingText").innerText = greetingMessage;
+    }
+
+    // FUNCTION: Name Interaction
+    function showName() {
+      let name = document.getElementById("nameInput").value;
+
+      if (name === "") {
+        alert("Please enter your name 🌸");
+      } else {
+        document.getElementById("nameResult").innerText =
+          "Welcome, " + name + " 🤍";
+      }
+    }
+
+    // FUNCTION: Conditional
+    function focusReminder() {
+      let today = "Friday";
+
+      if (today === "Friday") {
+        document.getElementById("focusText").innerText =
+          "Friday focus: Read Al-Kahf 🤍";
+      } else {
+        document.getElementById("focusText").innerText =
+          "Stay mindful & productive ✨";
+      }
+    }
+
+    // FUNCTION: Array + Random
+    function showQuote() {
+      let randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quoteText").innerText = quotes[randomIndex];
+    }
+  </script>
+
+</body>
+</html>

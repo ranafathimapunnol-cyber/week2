@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Basics Landing Page</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md text-center space-y-6">
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-gray-800">
+      JavaScript Practice 🚀
+    </h1>
+
+    <p class="text-gray-600">
+      Learn JS basics with real interaction
+    </p>
+
+    <!-- Greeting Section -->
+    <h2 id="message" class="text-xl font-semibold text-blue-600">
+      Click the button below
+    </h2>
+
+    <button 
+      onclick="sayHello()" 
+      class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded transition"
+    >
+      Greet Me
+    </button>
+
+    <!-- Day Section -->
+    <h3 id="dayText" class="text-lg font-medium text-gray-700">
+      Today is Friday
+    </h3>
+
+    <button 
+      onclick="changeDay()" 
+      class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded transition"
+    >
+      Remember
+    </button>
+
+    <!-- Input Section -->
+    <div class="space-y-3">
+      <input 
+        id="nameInput"
+        type="text"
+        placeholder="Enter your name"
+        class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+
+      <button 
+        onclick="showName()"
+        class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded transition w-full"
+      >
+        Show Name
+      </button>
+
+      <p id="result" class="text-purple-700 font-semibold"></p>
+    </div>
+
+    <!-- Array Example -->
+    <button 
+      onclick="showQuote()"
+      class="bg-gray-800 hover:bg-gray-900 text-white px-6 py-2 rounded transition"
+    >
+      Show Motivation 💡
+    </button>
+
+    <p id="quote" class="text-gray-700 italic"></p>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Variables
+    let greetings = "Hello! Welcome to JavaScript 🎉";
+
+    // Function: Greeting
+    function sayHello() {
+      document.getElementById("message").innerText = greetings;
+    }
+
+    // Function: Conditional
+    function changeDay() {
+      let day = "Friday";
+
+      if (day === "Friday") {
+        document.getElementById("dayText").innerText = "Friday – Read Al-Kahf 🤍";
+      } else {
+        document.getElementById("dayText").innerText = "Have a great day!";
+      }
+    }
+
+    // Function: Input interaction
+    function showName() {
+      let name = document.getElementById("nameInput").value;
+
+      if (name === "") {
+        alert("Please enter your name");
+      } else {
+        document.getElementById("result").innerText =
+          "Nice to meet you, " + name + " 😊";
+      }
+    }
+
+    // Array + Random
+    let quotes = [
+      "Small steps every day ✨",
+      "Consistency beats talent 💪",
+      "Learn → Practice → Repeat 🔁",
+      "You’re doing better than you think 🌱"
+    ];
+
+    function showQuote() {
+      let randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").innerText = quotes[randomIndex];
+    }
+  </script>
+
+</body>
+</html>
+
