@@ -1,4 +1,2 @@
-let name = "rana"
- let city = 'mumbai'
-
- console.log(city)
+var x = ["car","book","pen"];
+  console.log(x[0])
